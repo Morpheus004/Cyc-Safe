@@ -1,12 +1,24 @@
 import { StyleSheet, View, Text, ScrollView, SafeAreaView, TouchableOpacity } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useAuth } from '../../hooks/useAuth';
+import { useRouter } from 'expo-router';
 
 export default function ProfileScreen() {
+  const { signOut } = useAuth();
+  const router = useRouter();
+
+  const handleSignOut = () => {
+    signOut();
+    router.replace('/auth');
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Profile</Text>
-        <MaterialCommunityIcons name="cog" size={24} color="#4B5563" />
+        <TouchableOpacity onPress={handleSignOut}>
+          <MaterialCommunityIcons name="logout" size={24} color="#4B5563" />
+        </TouchableOpacity>
       </View>
 
       <ScrollView style={styles.content}>
