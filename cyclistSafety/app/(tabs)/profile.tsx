@@ -25,8 +25,7 @@ export default function ProfileScreen() {
         {/* Profile Card */}
         <View style={styles.profileCard}>
           <View style={styles.avatar} />
-          <Text style={styles.name}>John Doe</Text>
-          <Text style={styles.memberStatus}>Premium Member</Text>
+          <Text style={styles.name}>Prasham Mehta</Text>
           
           <View style={styles.statsRow}>
             <View style={styles.statItem}>
